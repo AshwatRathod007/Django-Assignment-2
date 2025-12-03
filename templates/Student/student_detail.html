@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %} Student Details {% endblock %}
+
+{% block content %}
+<div  class="justify-content-center">
+    <div class="text-center">
+          {{  student.first_name }}<br>
+{{ student.last_name }}<br>
+{{ student.Email }}<br>
+{{ student.Enrolled_course }}<br>
+{{ student.trainer }}<br>
+{{ student.is_active }}
+    </div>
+</div>
+
+
+{% endblock %}

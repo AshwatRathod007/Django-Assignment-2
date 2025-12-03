@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block titile %}Course details {% endblock %}
+
+
+{% block content %}
+
+<div class="justify-content-center">
+    <h2 class="p-5">Course_Details </h2>
+    <div class="container-md">
+        {{ course.Course_name }}<br><br>
+        {{ course.Description }}<br><br>
+        {{ course.Duration }} in weeks<br><br>
+        <img src="{{ course.Course_image.url }}" alt="" width="100">
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %} Student_List {% endblock %}
+
+{% block content %}
+
+<div class="justify-content-center">
+    <div class="text-center">
+        <table class="table">
+            <thead>
+                <tr>
+                    <td>first_name</td>
+                    <td>last_name</td>
+                    <td>Email</td>
+                    <td>Enrolled_Course</td>
+                    <td>Trainer</td>
+                    <td>Is_active</td>
+                    <td></td>
+                    <td>Actions</td>
+                    <td></td>
+                    {% if perms.academy.add_student %}
+                    <td>  <a href="{% url 'add_student' %}">
+                            <i class="fa fa-plus" style="color: rgb(15, 48, 193);">Add Student</i>
+                        </a></td>
+                    <td>
+                   {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for stud in student %}
+                <tr>
+                    <td>{{ stud.first_name }}</td>
+                    <td>{{ stud.last_name }}</td>
+                    <td>{{ stud.Email }}</td>
+                    <td>{{ stud.Enrolled_course }}</td>
+                    <td>{{ stud.trainer }}</td>
+                    <td>{{ stud.is_active }}</td>
+                    <td>
+                        <a href="{% url 'student_detail' stud.id %}">
+                            <i class="fa fa-eye" style="color: green;"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'edit_student' stud.id %}">
+                            <i class="fa fa-book" style="color: rgb(74, 79, 74);"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'delete_student' stud.id %}">
+                            <i class="fa fa-trash" style="color: red;"></i>
+                        </a>
+                    </td>
+                    
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+
+{% endblock %}

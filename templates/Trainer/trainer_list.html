@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %} Trainer_list {% endblock %}
+
+
+{% block content %}
+
+
+<div class="justify-content-center mx-auto">
+    <div class="text-center p-5">
+        <table class="table">
+            <thead>
+                <tr>
+                    <td>First_Name  </td>
+                    <td>Last_Name  </td>
+                    <td>Expertise  </td>
+                    <td>Email  </td>
+                    <td>Trainer_Photo  </td>
+                    <td></td>
+                    <td>Actions</td>
+                    <td></td>
+                    <td><a href="{% url 'add_trainer' %}">Add Trainer</a> </td>
+                </tr>
+            </thead>
+            <tbody>
+                 
+                     
+                    
+                {% for traine in trainer %}
+                <tr>
+                    <td>{{ traine.first_name }}</td>
+                    <td>{{ traine.last_name }}</td>
+                    <td>{{ traine.expertise }}</td>
+                    <td>{{ traine.email }}</td>
+                    <td><img src="{{ traine.trainer_photo.url }}" alt="" width="50"></td>
+                    <td>
+                        <a href="{% url 'trainer_detail' traine.id %}">
+                            <i class="fa fa-eye" style="color: green;"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'edit_trainer' traine.id %}">
+                            <i class="fa fa-book" style="color: rgb(74, 79, 74);"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{% url 'delete_trainer' traine.id%}">
+                            <i class="fa fa-trash" style="color: red;"></i>
+                        </a>
+                    </td>
+                   
+                </tr>
+                {% endfor %}
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Training Portal With Limited Seats{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"></head>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<body>
+    <header>
+    <!-- Nav Bar  -->
+     you are logged in as : {{ user }}
+<nav class="navbar navbar-expand-lg navbar-light bg-light ">
+  <div class="container-fluid justify-content-center text-center p-5 pt-10">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home  | </a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="{% url 'course_list' %}">Courses  |</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'trainers' %}">Trainers  |</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'student_list' %}">Students  |</a>
+        </li>
+        {% if not user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'login' %}">Login  |</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'register' %}">Register  |</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+        </li>
+        {% endif %}
+      </ul>
+  </div>
+</nav>
+</header>
+    <!-- End of Nav Bar -->
+     <main>
+        {% block content %}
+        <!-- Child templates inject HTML here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p></p>
+    </footer>
+</body>
+</html>

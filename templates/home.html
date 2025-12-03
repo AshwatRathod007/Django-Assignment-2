@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block title %}The details of Number Of Courses and Trainers{% endblock %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% block content %}
+
+
+<div class="justify-content-center p-5 text-center mx-auto">
+    <h1>Tech With Abhi</h1>
+        <table class="table">
+            <thead>
+            
+                <tr>
+                    <td><a href="{% url 'course_list' %}">Total Courses</a></td>&emsp;
+                    <td><a href="{% url 'trainers' %}">Total Trainers</a></td>&emsp;
+                    <td><a href="{% url 'student_list' %}">Total Students</a></td>
+                </tr>
+            
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>{{ course }}</td>
+                    <td>{{ trainer }}</td>
+                    <td>{{ student }}</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

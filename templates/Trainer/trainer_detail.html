@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %} Trainer_Details {% endblock %}
+
+
+{% block content %}
+
+<div class="justify-content-center">
+    <div class="text-center">
+        {{ trainer.first_name }}
+        {{ trainer.last_name }}<br>
+        {{ trainer.email }}<br>
+        {{ trainer.expertise }}<br>
+        <img src="{{ trainer.trainer_photo.url }}" alt="", width="50">
+    </div>
+</div>
+
+
+
+{% endblock %}
